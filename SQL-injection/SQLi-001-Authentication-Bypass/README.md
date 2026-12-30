@@ -127,6 +127,18 @@ The precise backend query implementation should be inspected before claiming a s
 
 The SQL injection payload successfully bypassed authentication and granted administrator access through the normal web login interface.
 
+## Screenshots
+
+### 1. SQL Injection Payload
+![SQLi Payload](screenshots/sqli-payload.png)
+
+### 2. Burp Suite Response
+![Burp Response](screenshots/burp-response.png)
+
+### 3. Administrator Login
+![Admin Login Success](screenshots/admin-login-success.png)
+
+
 ## 12. References
 
 - OWASP SQL Injection: https://owasp.org/www-community/attacks/SQL_Injection
