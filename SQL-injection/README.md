@@ -124,17 +124,6 @@ Every documented finding should contain:
 
 Authentication tokens, session cookies, and other sensitive credentials must be redacted before publication.
 
-## Screenshots
-
-### 1. SQL Injection Payload
-![SQLi Payload](screenshots/sqli-payload.png)
-
-### 2. Burp Suite Response
-![Burp Response](screenshots/burp-response.png)
-
-### 3. Administrator Login
-![Admin Login Success](screenshots/admin-login-success.png)
-
 ## Disclaimer
 
 All testing is performed against OWASP Juice Shop, an intentionally vulnerable application designed for security education and testing.
