@@ -120,6 +120,18 @@ The demonstrated impact includes:
 
 This finding currently demonstrates manipulation of the product-search query. It does not establish database-wide extraction, access to other tables, or server compromise.
 
+### Deleted Product Filter Bypass
+
+A product marked as deleted was tested using two requests:
+
+1. Normal product-name search returned an empty result.
+2. Boolean SQL injection returned the same product in the response.
+
+This demonstrates that the injected search query can bypass the
+application's intended deleted-product filtering condition.
+
+The finding is confirmed in the local OWASP Juice Shop lab.
+
 ## 8. Root Cause
 
 The likely root cause is unsafe SQL query construction in which user-controlled search input is concatenated into a SQL `LIKE` expression.
