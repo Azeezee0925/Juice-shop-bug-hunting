@@ -68,8 +68,33 @@ The actual captured response contained additional product records, including rec
 
 ---
 
-## 3. Conclusion
+## 3. Deleted Product Filter Bypass Evidence
 
-The observed behavior is consistent with Boolean-based SQL injection in the product-search endpoint.
+**Product identified:**
+- Name: Christmas Super-Surprise-Box (2014 Edition)
+- Product ID: 10
+- Price: 29.99
+- Deleted status: `deletedAt` was non-null
 
-The baseline request returned no results, while the crafted input returned a broad product list.
+**Observed behavior:**
+
+The deleted product was absent from the normal search results but appeared in the Boolean injection response.
+
+**Additional impact verification:**
+
+A subsequent request to `POST /api/BasketItems` using Product ID 10 returned HTTP 200 and confirmed that the deleted product was added to the basket.
+
+This demonstrates both deleted-product discovery through SQL injection and subsequent basket manipulation.
+
+Checkout completion was not confirmed.
+
+---
+
+## 4. Conclusion
+
+The observed behavior confirms Boolean-based SQL injection in the product-search endpoint.
+
+The baseline request returned no results, while the crafted input returned a broad product list containing records marked as deleted.
+
+The test also demonstrated bypass of the deleted-product visibility restriction and successful addition of the deleted Christmas product to the basket through the API.
+
