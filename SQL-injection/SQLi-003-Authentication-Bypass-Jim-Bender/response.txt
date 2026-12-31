@@ -1,0 +1,21 @@
+# SQLi-003 — Authentication Bypass
+## Burp Suite Response Evidence
+
+### Test 1: Jim
+
+- Endpoint: `POST /rest/user/login`
+- Payload: `jim@juice-sh.op'--`
+- Result: Authentication succeeded.
+- Verification: Juice Shop session authenticated as Jim.
+- HTTP status: Record the actual status from Burp.
+- Response body: Paste the actual JSON response from Burp here.
+
+### Test 2: Bender
+
+- Endpoint: `POST /rest/user/login`
+- Payload: `bender@juice-sh.op'--`
+- Result: Authentication succeeded.
+- Verification: Juice Shop session authenticated as Bender.
+- HTTP status: Record the actual status from Burp.
+- Response body: Paste the actual JSON response from Burp here.
+
